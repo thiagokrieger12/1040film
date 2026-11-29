@@ -6,7 +6,6 @@ interface ProjectCardProps {
   status: string;
   title: string;
   tags?: string[];
-  goalLabel?: string;
   goalAmount?: string;
   raisedPercent?: number;
   raisedAmount?: string;
@@ -19,7 +18,6 @@ export default function ProjectCard({
   status,
   title,
   tags = [],
-  goalLabel,
   goalAmount,
   raisedPercent,
   raisedAmount,
@@ -27,55 +25,44 @@ export default function ProjectCard({
   buttonHref = "/give",
 }: ProjectCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
-      <div className="relative h-52 w-full">
+    <div className="project-card">
+      <div className="project-card-image">
         <Image
           src={image}
           alt={title}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 1024px) 100vw, 33vw"
         />
-        <span className="absolute top-3 left-3 bg-navy/85 text-white text-xs font-semibold px-3 py-1 rounded-full">
-          {status}
-        </span>
+        <span className="status-badge">{status}</span>
       </div>
-      <div className="p-5 flex flex-col flex-1">
-        <h4 className="text-lg font-bold text-dark-text mb-2 leading-snug">
-          {title}
-        </h4>
+      <div className="project-card-body">
+        <h4>{title}</h4>
         {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="project-tags">
             {tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full"
-              >
-                {tag}
-              </span>
+              <span key={tag}>{tag}</span>
             ))}
           </div>
         )}
-        <div className="mt-auto">
+        <div style={{ marginTop: "auto" }}>
           {goalAmount && raisedAmount && raisedPercent !== undefined && (
-            <div className="mb-4">
-              <div className="flex justify-between text-sm text-gray-600 mb-1">
-                <span>
-                  Goal {goalAmount}
-                </span>
+            <div className="funding-bar-wrap">
+              <div className="funding-labels">
+                <span>Goal {goalAmount}</span>
                 <span>
                   {raisedPercent}% Raised {raisedAmount}
                 </span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="funding-track">
                 <div
-                  className="bg-accent h-2 rounded-full transition-all duration-500"
+                  className="funding-fill"
                   style={{ width: `${raisedPercent}%` }}
                 />
               </div>
             </div>
           )}
-          <Button href={buttonHref} variant="solid" className="w-full text-center">
+          <Button href={buttonHref} variant="primary" className="w-full text-center">
             {buttonText}
           </Button>
         </div>

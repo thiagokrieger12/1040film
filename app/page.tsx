@@ -1,153 +1,164 @@
 import Button from "@/components/Button";
 import ProjectCard from "@/components/ProjectCard";
+import ScrollRevealProvider from "@/components/ScrollRevealProvider";
 
 export default function Home() {
   return (
     <>
-      {/* ===== HERO SECTION ===== */}
-      <section className="bg-gradient-to-b from-navy to-navy-light py-24 md:py-32">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
+      <ScrollRevealProvider />
+
+      {/* ===== HERO ===== */}
+      <section className="hero">
+        <video autoPlay muted loop playsInline>
+          <source src="/images/hero_bg.webm" type="video/webm" />
+        </video>
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="reveal">
             Leveraging partnerships to reach the unreached through film
           </h1>
-          <p className="text-white/80 text-lg md:text-xl leading-relaxed mb-4 max-w-3xl mx-auto">
+          <p className="lead reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             We help develop and produce and scale strategic film projects that
             transcend borders, bringing hope to the deepest corners of the 10/40
             Window.
           </p>
-          <p className="text-white/70 text-base md:text-lg italic leading-relaxed mb-10 max-w-3xl mx-auto">
-            Our Vision is to see films opening doors for millions of people
-            across the Unreached world to engage with the Word of God and His
-            Church.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/#projects" variant="solid">
+          <div className="hero-buttons reveal" style={{ "--reveal-delay": "240ms" } as React.CSSProperties}>
+            <Button href="/#projects" variant="primary">
               Explore Projects
             </Button>
-            <Button href="/#" variant="outlined">
+            <Button href="/#" variant="secondary-light">
               Submit a Film Project
             </Button>
           </div>
         </div>
       </section>
 
-      {/* ===== THREE-COLUMN CARDS ===== */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Incubator */}
-            <div className="bg-gray-50 rounded-xl p-8 text-center">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-accent mb-3">
-                Incubator
-              </h3>
-              <p className="text-dark-text font-semibold mb-3">
-                Early ideas with clear direction.
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                We walk alongside filmmakers from concept to development,
-                helping shape stories that connect with unreached audiences.
-                Through mentoring, strategic guidance, and creative support, we
-                turn raw vision into projects ready for production.
+      {/* ===== VISION & APPROACH ===== */}
+      <section className="vision-section">
+        <div className="vision-text reveal">
+          <span className="label">Our Vision </span>
+          <span className="main-line">
+            is to see films opening doors for millions of people across{" "}
+            <span className="bold">the Unreached world</span>{" "}
+            <span className="italic-line">
+              to engage with the Word of God and His Church.
+            </span>
+          </span>
+        </div>
+
+        <div className="vision-cards">
+          {/* Incubator */}
+          <div
+            className="vision-card reveal"
+            style={{
+              backgroundImage: "url(/images/home/incubator.webp)",
+              "--reveal-delay": "0ms",
+            } as React.CSSProperties}
+          >
+            <div className="vision-card-content">
+              <div className="card-label">Incubator</div>
+              <h3>Early ideas with clear direction.</h3>
+              <p>
+                We shape concept, audience, feasibility, theological clarity, and
+                ministry strategy so a promising idea can become a strong film
+                project ready to move forward.
               </p>
             </div>
+          </div>
 
-            {/* Accelerator */}
-            <div className="bg-gray-50 rounded-xl p-8 text-center">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-accent mb-3">
-                Accelerator
-              </h3>
-              <p className="text-dark-text font-semibold mb-3">
-                Projects ready to gain momentum.
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                For films already in development, we help build the team,
-                funding strategy, and distribution plan needed to move forward.
-                Our accelerator connects projects with the right resources at
-                the right time.
+          {/* Accelerator */}
+          <div
+            className="vision-card reveal"
+            style={{
+              backgroundImage: "url(/images/home/accelerator.webp)",
+              "--reveal-delay": "140ms",
+            } as React.CSSProperties}
+          >
+            <div className="vision-card-content">
+              <div className="card-label">Accelerator</div>
+              <h3>Projects ready to gain momentum.</h3>
+              <p>
+                We connect teams to the right next steps in structure,
+                mentorship, partnerships, funding, and distribution planning so
+                strategic projects can advance without losing focus.
               </p>
             </div>
+          </div>
 
-            {/* Connection Hub */}
-            <div className="bg-gray-50 rounded-xl p-8 text-center">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-accent mb-3">
-                Connection Hub
-              </h3>
-              <p className="text-dark-text font-semibold mb-3">
-                The right people around the right story.
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                We connect filmmakers, churches, mission agencies, and funders
-                around strategic film projects. Our network bridges the gap
-                between great stories and the communities that need them most.
+          {/* Connection Hub */}
+          <div
+            className="vision-card reveal"
+            style={{
+              backgroundImage: "url(/images/home/connection-hub.webp)",
+              "--reveal-delay": "280ms",
+            } as React.CSSProperties}
+          >
+            <div className="vision-card-content">
+              <div className="card-label">Connection Hub</div>
+              <h3>The right people around the right story.</h3>
+              <p>
+                We build bridges between filmmakers, ministries, campaigns,
+                translators, churches, and field partners so each film can travel
+                farther and lead people toward meaningful next steps.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== KEY CHALLENGES ===== */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <h2 className="text-xs font-bold tracking-widest uppercase text-gray-500 mb-4">
-            Key Challenges:
-          </h2>
-          <h3 className="text-2xl md:text-3xl font-bold text-dark-text mb-6 max-w-3xl mx-auto">
+      {/* ===== KEY CHALLENGES / STATS ===== */}
+      <section className="challenges-section">
+        <div className="challenges-left reveal">
+          <div className="label">Key Challenges:</div>
+          <h2>
             Most &ldquo;Christian&rdquo; films reach primarily Christian
             Audiences.
-          </h3>
-          <p className="italic text-gray-500 text-base mb-14 max-w-2xl mx-auto">
-            Acts 17:20 &mdash; &ldquo;You are bringing some strange ideas to
-            our ears, and we would like to know what they mean.&rdquo;
+          </h2>
+          <p className="verse">
+            Acts 17:20 &mdash; &ldquo;You are bringing some strange ideas to our
+            ears, and we would like to know what they mean.&rdquo;
           </p>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-14">
-            <div>
-              <p className="text-5xl md:text-6xl font-extrabold text-accent mb-2">
-                43%
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                of the world population is still unreached
-              </p>
+        <div className="challenges-right">
+          <div className="stat-grid">
+            <div className="stat-card reveal" style={{ "--reveal-delay": "0ms" } as React.CSSProperties}>
+              <strong>43%</strong>
+              <span>of the world population is still unreached</span>
             </div>
-            <div>
-              <p className="text-5xl md:text-6xl font-extrabold text-accent mb-2">
-                1%
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
+            <div className="stat-card reveal" style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
+              <strong>1%</strong>
+              <span>
                 of the Churches Missions budget is destined for projects
                 reaching the unreached
-              </p>
+              </span>
             </div>
-            <div>
-              <p className="text-5xl md:text-6xl font-extrabold text-accent mb-2">
-                4%
-              </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
+            <div className="stat-card reveal" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>
+              <strong>4%</strong>
+              <span>
                 of cross cultural missionaries work amongst the unreached
-              </p>
+              </span>
+            </div>
+            <div className="stat-card reveal" style={{ "--reveal-delay": "300ms" } as React.CSSProperties}>
+              <strong>What We Do</strong>
+              <span>
+                We produce films with engaging stories that raise questions.
+                Evangelism campaigns that bring the answers.
+              </span>
             </div>
           </div>
-
-          <p className="text-dark-text font-semibold text-lg max-w-2xl mx-auto">
-            Films with engaging stories that raise questions. Evangelism
-            campaigns that bring the answers.
-          </p>
         </div>
       </section>
 
       {/* ===== FEATURED PROJECTS ===== */}
-      <section id="projects" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-xs font-bold tracking-widest uppercase text-gray-500 mb-3">
-              Film Projects
-            </h2>
-            <h3 className="text-2xl md:text-3xl font-bold text-dark-text">
-              Featured projects reaching the Unreached
-            </h3>
-          </div>
+      <section className="projects-section" id="projects">
+        <div className="reveal">
+          <div className="section-label">Film Projects</div>
+          <h2>Featured projects reaching the Unreached</h2>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="projects-grid">
+          <div className="reveal" style={{ "--reveal-delay": "0ms" } as React.CSSProperties}>
             <ProjectCard
               image="/uploads/projects/india-soccer.png"
               status="In Development"
@@ -159,6 +170,8 @@ export default function Home() {
               buttonText="Give Now"
               buttonHref="/give"
             />
+          </div>
+          <div className="reveal" style={{ "--reveal-delay": "140ms" } as React.CSSProperties}>
             <ProjectCard
               image="/uploads/projects/tetelestai-libras.webp"
               status="In Development"
@@ -170,6 +183,8 @@ export default function Home() {
               buttonText="Give Now"
               buttonHref="/give"
             />
+          </div>
+          <div className="reveal" style={{ "--reveal-delay": "280ms" } as React.CSSProperties}>
             <ProjectCard
               image="/uploads/projects/first-day.webp"
               status="Pre-Launch"
@@ -182,20 +197,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== CTA SECTION ===== */}
-      <section className="py-20 bg-accent">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">
-            LET&apos;S BUILD WHAT MATTERS
-          </h2>
-          <h3 className="text-lg md:text-xl text-white/90 mb-10">
-            Bring the right story to the right people in the right language.
-          </h3>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/give" variant="white">
+      {/* ===== CTA ===== */}
+      <section className="cta-section">
+        <div className="cta-inner reveal">
+          <div>
+            <div className="label">LET&apos;S BUILD WHAT MATTERS</div>
+            <h2>
+              Bring the right story to the right people in the right language.
+            </h2>
+          </div>
+          <div className="cta-buttons">
+            <Button href="/give" variant="primary">
               Support the Mission
             </Button>
-            <Button href="/#" variant="outlined">
+            <Button href="/#" variant="secondary-dark">
               Become a Partner
             </Button>
           </div>
@@ -203,20 +218,18 @@ export default function Home() {
       </section>
 
       {/* ===== BOTTOM CTA ===== */}
-      <section className="py-20 bg-navy">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Jesus Using People to Reach People
-          </h3>
-          <p className="text-white/80 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+      <section className="bottom-cta">
+        <div className="reveal">
+          <h3>Jesus Using People to Reach People</h3>
+          <p>
             We work with real people to bring the right story that opens
             people&apos;s hearts to the Gospel.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/give" variant="solid">
+          <div className="bottom-cta-buttons">
+            <Button href="/give" variant="primary">
               Support the Mission
             </Button>
-            <Button href="/#" variant="outlined">
+            <Button href="/#" variant="secondary-light">
               Become a Partner
             </Button>
           </div>

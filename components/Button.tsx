@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type ButtonVariant = "solid" | "outlined" | "white";
+type ButtonVariant = "primary" | "secondary-light" | "secondary-dark" | "white";
 
 interface ButtonProps {
   href?: string;
@@ -11,31 +11,32 @@ interface ButtonProps {
   external?: boolean;
 }
 
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: "btn primary",
+  "secondary-light": "btn secondary light",
+  "secondary-dark": "btn secondary dark",
+  white: "btn white",
+};
+
 export default function Button({
   href,
-  variant = "solid",
+  variant = "primary",
   children,
   className = "",
   onClick,
   external,
 }: ButtonProps) {
-  const base =
-    "inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-sm transition-all duration-200 cursor-pointer";
-
-  const variants: Record<ButtonVariant, string> = {
-    solid: "bg-accent text-white hover:bg-accent-dark",
-    outlined:
-      "border-2 border-white text-white hover:bg-white/10",
-    white:
-      "bg-white text-navy hover:bg-gray-100",
-  };
-
-  const classes = `${base} ${variants[variant]} ${className}`;
+  const classes = `${variantClasses[variant]} ${className}`.trim();
 
   if (href) {
     if (external) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+        >
           {children}
         </a>
       );
@@ -48,7 +49,7 @@ export default function Button({
   }
 
   return (
-    <button onClick={onClick} className={classes}>
+    <button onClick={onClick} className={classes} type="button">
       {children}
     </button>
   );
